@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        @font-face {
+            font-family: 'DS-Digital';
+            src: url(DS-DIGIB.TTF);
+        }
+        body {
+            display: flex;
+            
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+            
+            background-color: black;
+
+        }
+
+        .box {
+            color: white;
+            height: 400px;
+            background-image: url(purpleimg.jpg);
+            background-position: bottom;
+            width: 400px;
+           
+             font-family: 'DS-Digital', monospace;
+            border-radius: 50%;
+            background-color: rgb(175, 175, 175);
+            display: flex;
+            justify-content: center;
+            box-shadow: 0px 0px 15px 5px rgb(255, 255, 255);
+
+            align-items: center;
+            gap: 20px;
+        }
+
+        .b {
+            height: 80px;
+            width: 80px;
+            border: 2px solid rgb(255, 255, 255);
+            display: flex;
+            justify-content: center;
+            box-shadow: 0px 0px 9px 2px white;
+            align-items: center;
+            border-radius: 50px;
+            font-size: 40px;
+
+
+
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <div class="b hours"></div>
+        <div class="b minuites"></div>
+        <div class="b seconds"></div>
+
+    </div>
+    <script>
+        var time = 3600;// customize the time in seconds
+        const c = setInterval(function () {
+            time = time - 1;
+            
+            document.getElementsByClassName("minuites")[0].innerHTML = parseInt(time / 60);
+            document.getElementsByClassName("hours")[0].innerHTML = parseInt(time/3600);
+            
+            document.getElementsByClassName("seconds")[0].innerHTML = time % 60 ;
+
+            if (time <=0) {
+                clearInterval(c);
+                alert("Time's up...")
+            }
+        }, 1000);
+
+    </script>
+
+</body>
+
+</html>
